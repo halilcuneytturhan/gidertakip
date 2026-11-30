@@ -6,6 +6,7 @@
 
 ## Klasörler
 - `appstore/iphone_6.9/` 1290x2796, 8 görsel (`emugider_appstore_tr_01..08.png`)
+- `appstore/iphone_6.3/` 1179x2556, 8 görsel (6.9" setinden aynı oranla küçültüldü; App Store Connect'in zorunlu 6.1"/6.3" kutusu)
 - `appstore/iphone_6.5/` 1284x2778, 8 görsel
 - `appstore/ipad_13/` 2064x2752, 8 görsel (`emugider_appstore_ipad13_tr_01..08.png`). Uygulama iPad'de
   en fazla 600 noktalık ortalanmış bir sütunda çalışır (`lib/core/widgets/max_width_frame.dart`), görseller de bunu gösterir.
