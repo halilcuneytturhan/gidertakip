@@ -18,7 +18,7 @@ Son güncelleme: 26 Kasım 2026. Yeni bir oturumda "devam notlarını oku" denin
 | Mağaza metinleri | Tamam: `store_assets/appstore_metinleri.md` (TR + EN; EN açıklama eksik) |
 | Codemagic iOS | Tamam: `codemagic.yaml` → `ios-testflight` akışı |
 | İlk TestFlight derlemesi | 1.0.0 (3), 26 Kasım 2026, iç test grubunda |
-| Gizlilik metninde gerçek ad/e-posta | **EKSİK** (bkz. 2.1) |
+| Gizlilik metninde gerçek ad/e-posta | Tamam (30 Kasım 2026): Emrullah Memduhoğlu, m.oglu34@icloud.com |
 | GitHub Pages (gizlilik adresi) | **Kontrol edilecek** (bkz. 2.2) |
 | App Store'a inceleme gönderimi | **Yapılmadı** |
 | Google Play | **Başlanmadı** (bkz. 5) |
@@ -37,7 +37,10 @@ Son güncelleme: 26 Kasım 2026. Yeni bir oturumda "devam notlarını oku" denin
 
 ## 2. App Store'a göndermeden önce kapanacak açıklar
 
-### 2.1 Veri sorumlusu adı ve destek e-postası (ZORUNLU)
+### 2.1 Veri sorumlusu adı ve destek e-postası (TAMAMLANDI)
+
+Uygulamada `lib/features/legal/legal_config.dart` varsayılanı olarak ve
+`docs/legal` sayfalarında yazılı; dart-define gerekmez. Değişirse aşağıdaki adımlar.
 
 Şu an uygulamada ve web sayfasında "Veri sorumlusu EmuGider geliştiricisi'dir"
 yazıyor, e-posta yok. KVKK'ya göre veri sorumlusunun açık kimliği şart; Apple
@@ -95,7 +98,7 @@ App Store Connect hangisini isterse onu yükle:
    - Ekran görüntüleri (2.3)
    - Tanıtım metni, açıklama, anahtar kelimeler: `store_assets/appstore_metinleri.md`
    - Destek URL'si (2.2'deki index adresi)
-   - Telif hakkı: `2026 <Veri sorumlusu adı>`
+   - Telif hakkı: `2026 Emrullah Memduhoğlu`
    - Build: TestFlight'taki son derlemeyi seç
 7. **App Review Information**:
    - Sign-in required: **Hayır**
@@ -164,8 +167,8 @@ Yapılacaklar:
 
 ## 7. Kontrol listesi
 
-- [ ] Veri sorumlusu adı ve destek e-postası alındı (2.1)
-- [ ] `docs/legal` yeniden üretildi, Codemagic'e dart-define eklendi
+- [x] Veri sorumlusu adı ve destek e-postası alındı (2.1)
+- [x] `docs/legal` yeniden üretildi, uygulama varsayılanları güncellendi
 - [ ] GitHub Pages açık, gizlilik adresi telefondan açılıyor (2.2)
 - [ ] Yeni TestFlight derlemesi alındı ve telefonda denendi
 - [ ] App Information, fiyat, App Privacy dolduruldu

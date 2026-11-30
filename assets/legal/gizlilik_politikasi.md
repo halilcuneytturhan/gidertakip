@@ -1,12 +1,12 @@
 # Gizlilik Politikası ve KVKK Aydınlatma Metni
 
-Son güncelleme: 9 Kasım 2026
+Son güncelleme: 30 Kasım 2026
 
 Bu metin, EmuGider mobil uygulamasının ("Uygulama") hangi verileri nasıl işlediğini açıklar ve 6698 sayılı Kişisel Verilerin Korunması Kanunu ("KVKK") madde 10 kapsamındaki aydınlatma yükümlülüğünü yerine getirir.
 
 ## 1. Veri sorumlusu
 
-Veri sorumlusu {{DEVELOPER}}'dir. Gizlilikle ilgili soru ve başvurularınız için: {{CONTACT}}.
+Veri sorumlusu: {{DEVELOPER}}. Gizlilikle ilgili soru ve başvurularınız için: {{CONTACT}}.
 
 ## 2. Kısaca
 

@@ -39,10 +39,7 @@ Son güncelleme: 30 Kasım 2026. Yeni oturumda önce bunu okuyun.
   tanıtım metni, açıklama, anahtar kelimeler (TR/EN), kategori, App Review notu.
 
 ## Açık kalan zorunlu iş
-- **Gizlilik metninde gerçek veri sorumlusu adı ve destek e-postası yok** (uygulamada
-  "EmuGider geliştiricisi" yazıyor; `codemagic.yaml` dart-define vermiyor). Bilgi gelince:
-  `tool/legal/build_legal_pages.py --developer ... --contact ...` ve `codemagic.yaml`
-  IPA adımına `--dart-define=LEGAL_DEVELOPER_NAME/LEGAL_CONTACT_EMAIL`. Ayrıntı: `YAYIN_NOTLARI.md` 2.1.
+- Veri sorumlusu ve destek e-postası metinlere işlendi (30 Kasım 2026); yeni derleme gerekli.
 - GitHub Pages'in açık olduğu (gizlilik adresi) telefondan kontrol edilmeli.
 
 ## Yapılacaklar

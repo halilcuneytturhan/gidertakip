@@ -60,7 +60,7 @@ olduğundan EN sayfasının açıklamasında "The app interface is in Turkish." 
 | App Privacy | "Data Not Collected" (Veri toplanmıyor) |
 | Gizlilik politikası URL | https://halilcuneytturhan.github.io/gidertakip/legal/gizlilik.html |
 | Destek URL | https://halilcuneytturhan.github.io/gidertakip/legal/index.html |
-| Telif hakkı | 2026 <Veri sorumlusu adı / unvanı> |
+| Telif hakkı | 2026 Emrullah Memduhoğlu |
 | Oturum açma gerekli mi (App Review) | Hayır |
 
 ## App Review notu (Notes)

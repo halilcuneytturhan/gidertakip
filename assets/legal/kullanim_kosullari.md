@@ -1,6 +1,6 @@
 # Kullanım Koşulları
 
-Son güncelleme: 9 Kasım 2026
+Son güncelleme: 30 Kasım 2026
 
 Bu koşullar, {{DEVELOPER}} ("biz") tarafından sunulan EmuGider mobil uygulamasının ("Uygulama") kullanımını düzenler. Uygulamayı kullanarak bu koşulları kabul etmiş olursunuz. Kabul etmiyorsanız Uygulamayı kullanmayın.
 

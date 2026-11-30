@@ -11,12 +11,13 @@ abstract final class LegalConfig {
   /// Veri sorumlusu / geliştirici (gerçek kişi adı veya şirket unvanı).
   static const String developerName = String.fromEnvironment(
     'LEGAL_DEVELOPER_NAME',
-    defaultValue: 'EmuGider geliştiricisi',
+    defaultValue: 'Emrullah Memduhoğlu',
   );
 
   /// Gizlilik ve destek başvuruları için e-posta adresi.
   static const String contactEmail = String.fromEnvironment(
     'LEGAL_CONTACT_EMAIL',
+    defaultValue: 'm.oglu34@icloud.com',
   );
 
   static bool get hasContactEmail => contactEmail.contains('@');
