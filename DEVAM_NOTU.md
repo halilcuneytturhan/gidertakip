@@ -33,6 +33,18 @@ Son güncelleme: 30 Kasım 2026. Yeni oturumda önce bunu okuyun.
 - Apple uyarısı: Nisan 2027'den itibaren Xcode 27 / iOS 27 SDK şart; `xcode: latest` kendiliğinden geçer.
 - Kullanıcı Apple/Codemagic adımlarını sıfırdan, ekranına göre adım adım anlatılmasını istiyor.
 
+## Ayrıntılı notlar
+- `YAYIN_NOTLARI.md`: App Store gönderim adımları, Google Play adımları, kontrol listesi.
+- `store_assets/appstore_metinleri.md`: App Store Connect'e yapıştırılacak ad, alt başlık,
+  tanıtım metni, açıklama, anahtar kelimeler (TR/EN), kategori, App Review notu.
+
+## Açık kalan zorunlu iş
+- **Gizlilik metninde gerçek veri sorumlusu adı ve destek e-postası yok** (uygulamada
+  "EmuGider geliştiricisi" yazıyor; `codemagic.yaml` dart-define vermiyor). Bilgi gelince:
+  `tool/legal/build_legal_pages.py --developer ... --contact ...` ve `codemagic.yaml`
+  IPA adımına `--dart-define=LEGAL_DEVELOPER_NAME/LEGAL_CONTACT_EMAIL`. Ayrıntı: `YAYIN_NOTLARI.md` 2.1.
+- GitHub Pages'in açık olduğu (gizlilik adresi) telefondan kontrol edilmeli.
+
 ## Yapılacaklar
 1. Telefondaki testten çıkan hataları düzeltmek, yeni Codemagic derlemesi almak.
 2. App Store'a gönderim (Distribution sekmesi): açıklama/anahtar kelime (`store_assets/metinler.csv`),
