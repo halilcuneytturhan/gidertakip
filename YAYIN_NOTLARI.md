@@ -25,7 +25,7 @@ Son güncelleme: 26 Kasım 2026. Yeni bir oturumda "devam notlarını oku" denin
 
 ### Sabit bilgiler
 
-- Paket kimliği (iOS + Android): `com.emugider.app` (değiştirilemez)
+- Paket kimliği (iOS + Android): `com.emugider.app` (01.12.2026; App Store Connect'te yeni kayıt gerekir, bkz. DEVAM_NOTU)
 - App Store Connect'teki ad: "EmuGider: Gider Takibi"
 - Sürüm: `pubspec.yaml` → `version: 1.0.0+1` (iOS build numarası Codemagic'ten gelir)
 - Codemagic App Store Connect anahtarı: "EmuFit ASC" (EMU uygulamalarının ortak anahtarı)
