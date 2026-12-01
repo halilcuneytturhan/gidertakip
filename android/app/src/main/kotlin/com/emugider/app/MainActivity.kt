@@ -1,4 +1,4 @@
-package com.emugider.emugider
+package com.emugider.app
 
 import io.flutter.embedding.android.FlutterActivity
 

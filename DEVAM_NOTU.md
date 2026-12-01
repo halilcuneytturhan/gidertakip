@@ -19,11 +19,20 @@ Son güncelleme: 30 Kasım 2026. Yeni oturumda önce bunu okuyun.
 5. **iOS / Codemagic:** `codemagic.yaml` (ios-testflight), `PrivacyInfo.xcprivacy`,
    `ITSAppUsesNonExemptEncryption=false`, iPhone yalnız dikey. Ayrıntı README'de
    "iOS derleme ve TestFlight" bölümünde.
-6. **Apple tarafı:** App ID `com.emugider.emugider`, "EmuGider App Store" profili,
+6. **Apple tarafı (eski):** App ID `com.emugider.emugider`, "EmuGider App Store" profili,
    App Store Connect'te "EmuGider: Gider Takibi" kaydı, TestFlight iç test grubu.
+7. **01.12.2026 — paket kimliği `com.emugider.app` yapıldı** (kullanıcı kararı, EMU kalıbı).
+   iOS, Android (applicationId, namespace, MainActivity paketi), codemagic.yaml, README güncellendi.
+   **Apple tarafı yeniden kurulmalı (kullanıcı):**
+   - Apple Developer → Identifiers: `com.emugider.app` (gerekirse In-App Purchase)
+   - Profiles: `com.emugider.app` için App Store profili → Codemagic'te Fetch profiles
+   - App Store Connect: yeni uygulama kaydı. "EmuGider: Gider Takibi" adı eski kayıtta;
+     eski kaydı sil ya da adını değiştir, sonra yeni kayıtta kullan. TestFlight derlemeleri
+     ve test grubu taşınmaz; yeni kayıtta iç test grubu yeniden açılır.
+   - Codemagic'te `APP_STORE_APPLE_ID` (varsa) yeni kaydın Apple Kimliği olmalı.
 
 ## Bilinmesi gerekenler
-- Paket kimliği `com.emugider.emugider` kalacak (derleme yüklendi, değişmez).
+- Paket kimliği `com.emugider.app` (01.12.2026'dan beri; eski `com.emugider.emugider` kaydı kullanılmıyor).
   **Bundan sonraki tüm yeni EMU uygulamaları `com.emu<ad>.app` olmalı** (EmuFit, EmuEzan gibi);
   Apple'a kaydetmeden önce iOS, Android ve codemagic.yaml'da kontrol edin.
 - Codemagic **kişisel hesap**: ayarlar soldaki **Settings** menüsünde ("Team settings" yok).

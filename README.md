@@ -144,8 +144,8 @@ ile TR + EN metinler bulunur. Üretim ve ayrıntılar: `store_assets/README.md`.
 Mac gerekmez; `codemagic.yaml` içindeki `ios-testflight` akışı derler,
 imzalar ve TestFlight'a yükler. EmuFit / EmuEzan ile aynı düzendir.
 
-- Paket kimliği: `com.emugider.emugider` (App Store Connect'te bu kimlikle
-  "EmuGider: Gider Takibi" olarak kayıtlı; değiştirilemez).
+- Paket kimliği: `com.emugider.app` (01.12.2026'da `com.emugider.emugider`'dan
+  değiştirildi; App Store Connect'te yeni kayıt açılmalı).
 - Codemagic kişisel hesap: **Settings > Integrations** altında ortak
   "EmuFit ASC" anahtarı; **Settings > codemagic.yaml settings > Code signing
   identities** altında mevcut Apple Distribution sertifikası ve

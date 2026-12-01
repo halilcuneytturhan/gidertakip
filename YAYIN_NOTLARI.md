@@ -25,7 +25,7 @@ Son güncelleme: 26 Kasım 2026. Yeni bir oturumda "devam notlarını oku" denin
 
 ### Sabit bilgiler
 
-- Paket kimliği (iOS + Android): `com.emugider.emugider` (değiştirilemez)
+- Paket kimliği (iOS + Android): `com.emugider.app` (değiştirilemez)
 - App Store Connect'teki ad: "EmuGider: Gider Takibi"
 - Sürüm: `pubspec.yaml` → `version: 1.0.0+1` (iOS build numarası Codemagic'ten gelir)
 - Codemagic App Store Connect anahtarı: "EmuFit ASC" (EMU uygulamalarının ortak anahtarı)
@@ -140,7 +140,7 @@ Yapılacaklar:
 2. Codemagic → Code signing identities → Android keystores: yükle, referans adı `emugider_upload`.
 3. `codemagic.yaml`'a `android-release` akışı ekle (AAB derler, `key.properties`'i
    Codemagic değişkenlerinden yazar, yasal ad/e-posta dart-define ile girer).
-4. Play Console → Uygulama oluştur → paket `com.emugider.emugider`.
+4. Play Console → Uygulama oluştur → paket `com.emugider.app`.
 5. Uygulama içeriği formları:
    - Gizlilik politikası URL'si (2.2)
    - Data safety: veri toplanmıyor, paylaşılmıyor
