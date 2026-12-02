@@ -27,6 +27,17 @@ Son güncelleme: 30 Kasım 2026. Yeni oturumda önce bunu okuyun.
    onaylı uygulamayı korumak). Sürüm 1.0.1'e yükseltildi; veri sorumlusu / destek e-postası
    düzeltmesi 1.0.1 güncellemesiyle çıkacak.
 
+8. **03.12.2026:** 1.0 yayına alındı (Release This Version). Alt menü EmuFit gibi cam kapsül
+   oldu (`lib/app/navigation/app_nav_bar.dart`, Cupertino ikonlar). Mağaza görselleri yeni
+   alt menüyle yeniden üretildi.
+
+## >>> KALDIĞIMIZ YER (03.12.2026) <<<
+1. Codemagic: gidertakip → Start new build (main, iOS TestFlight) → 1.0.1 derlemesi.
+2. TestFlight'tan telefona kur, yeni alt menüyü dene.
+3. App Store Connect → Distribution → "+" ile **1.0.1** sürümü aç: yeni derlemeyi seç,
+   "What's New" yaz (yeni alt menü, gizlilik metninde veri sorumlusu/iletişim),
+   istenirse yeni görselleri `store_assets/appstore/` altından yükle → incelemeye gönder.
+
 ## Bilinmesi gerekenler
 - Paket kimliği `com.emugider.emugider` kalacak (derleme yüklendi, değişmez).
   **Bundan sonraki tüm yeni EMU uygulamaları `com.emu<ad>.app` olmalı** (EmuFit, EmuEzan gibi);
