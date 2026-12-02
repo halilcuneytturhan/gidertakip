@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -9,13 +10,9 @@ import '../app_scope.dart';
 import 'app_nav_bar.dart';
 
 enum AppTab {
-  today('Özet', Icons.home_outlined, Icons.home_rounded),
-  history(
-    'Geçmiş',
-    Icons.calendar_month_outlined,
-    Icons.calendar_month_rounded,
-  ),
-  settings('Ayarlar', Icons.tune_outlined, Icons.tune_rounded);
+  today('Özet', CupertinoIcons.house, CupertinoIcons.house_fill),
+  history('Geçmiş', CupertinoIcons.calendar, CupertinoIcons.calendar_today),
+  settings('Ayarlar', CupertinoIcons.gear_alt, CupertinoIcons.gear_alt_fill);
 
   const AppTab(this.label, this.icon, this.selectedIcon);
 

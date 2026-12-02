@@ -38,6 +38,11 @@ Future<void> _loadFonts() async {
       ),
     );
   await icons.load();
+  // Alt menüdeki Cupertino ikonları (cihazda paket fontu kendiliğinden gelir).
+  await (FontLoader('packages/cupertino_icons/CupertinoIcons')..addFont(
+        rootBundle.load('packages/cupertino_icons/assets/CupertinoIcons.ttf'),
+      ))
+      .load();
 }
 
 Future<void> _settle(WidgetTester tester) async {
@@ -131,7 +136,7 @@ void main() {
     await tester.tap(find.byTooltip('Geri'));
     await _settle(tester);
 
-    await tester.tap(find.text('Geçmiş'));
+    await tester.tap(find.byKey(const ValueKey('nav:Geçmiş')));
     await _shot(tester, '03_gecmis');
 
     await tester.tap(find.text('6'));
@@ -140,7 +145,7 @@ void main() {
     await tester.drag(find.text('Kasım toplam'), const Offset(0, -900));
     await _shot(tester, '04b_gecmis_en_cok');
 
-    await tester.tap(find.text('Ayarlar').last);
+    await tester.tap(find.byKey(const ValueKey('nav:Ayarlar')));
     await _shot(tester, '05_ayarlar');
 
     await tester.tap(find.text('Harcamaları dışa aktar'));

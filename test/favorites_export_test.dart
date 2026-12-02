@@ -290,7 +290,7 @@ void main() {
       await tester.pumpAndSettle();
     }
 
-    await tapAndWait(find.text('Ayarlar').last);
+    await tapAndWait(find.byKey(const ValueKey('nav:Ayarlar')));
     await tapAndWait(find.text('Harcamaları dışa aktar'));
     await tapAndWait(find.text('PDF'));
 

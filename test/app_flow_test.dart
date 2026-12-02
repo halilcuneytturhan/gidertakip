@@ -45,7 +45,7 @@ void main() {
 
     // Geçmiş sekmesi: takvim ve bugünün toplamı.
     await tester.runAsync(() async {
-      await tester.tap(find.text('Geçmiş'));
+      await tester.tap(find.byKey(const ValueKey('nav:Geçmiş')));
       await Future<void>.delayed(const Duration(milliseconds: 50));
     });
     await tester.pumpAndSettle();

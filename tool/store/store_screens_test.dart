@@ -50,6 +50,11 @@ Future<void> _loadFonts() async {
       ),
     );
   await icons.load();
+  // Alt menüdeki Cupertino ikonları (cihazda paket fontu kendiliğinden gelir).
+  await (FontLoader('packages/cupertino_icons/CupertinoIcons')..addFont(
+        rootBundle.load('packages/cupertino_icons/assets/CupertinoIcons.ttf'),
+      ))
+      .load();
 }
 
 Future<void> _settle(WidgetTester tester) async {
@@ -156,7 +161,7 @@ Future<void> _capture(
   await _settle(tester);
 
   // 4) Geçmiş: ay takvimi.
-  await tester.tap(find.text('Geçmiş'));
+  await tester.tap(find.byKey(const ValueKey('nav:Geçmiş')));
   await _shot(tester, dir, 'gecmis_takvim', ratio);
 
   // 5) Geçmiş: seçili gün + ayda en çok.
@@ -166,7 +171,7 @@ Future<void> _capture(
   await _shot(tester, dir, 'gecmis_en_cok', ratio);
 
   // 6) Ayarlar (hatırlatıcı açık).
-  await tester.tap(find.text('Ayarlar').last);
+  await tester.tap(find.byKey(const ValueKey('nav:Ayarlar')));
   await _shot(tester, dir, 'ayarlar', ratio);
 
   // 7) Dışa aktarma biçimleri.
