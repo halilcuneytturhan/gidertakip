@@ -5,15 +5,15 @@
 # İmzalama EmuFit ve EmuEzan ile aynı yoldan yapılır: Apple hesabında zaten
 # bir dağıtım sertifikası var ve yenisine izin verilmiyor (409). Bu sertifika
 # Codemagic > Settings > Code signing identities içinde kayıtlı; EmuGider için
-# yalnızca com.emugider.app'a ait "App Store" provisioning profili eklenir.
+# yalnızca com.emugider.emugider'a ait "App Store" provisioning profili eklenir.
 #
 # Codemagic'te bir kez yapılacak ayarlar:
 #  1. Settings > Integrations > Developer Portal: App Store Connect API
 #     anahtarı "EmuFit ASC" adıyla kayıtlı (EMU uygulamalarının ortak anahtarı).
-#  2. Apple Developer > Identifiers: com.emugider.app kayıtlı olmalı;
+#  2. Apple Developer > Identifiers: com.emugider.emugider kayıtlı olmalı;
 #     App Store Connect'te bu paket kimliğiyle "EmuGider" uygulaması açılmış olmalı.
 #  3. Settings > Code signing identities > iOS provisioning profiles:
-#     com.emugider.app için App Store profili (Fetch profiles ile Apple'dan).
+#     com.emugider.emugider için App Store profili (Fetch profiles ile Apple'dan).
 #
 # Sürüm adı pubspec.yaml'dan (version: 1.0.0+...) okunur. Build numarası
 # Codemagic'in her derlemede bir artırdığı $BUILD_NUMBER'dır; App Store aynı
@@ -33,7 +33,7 @@ workflows:
       cocoapods: default
       ios_signing:
         distribution_type: app_store
-        bundle_identifier: com.emugider.app
+        bundle_identifier: com.emugider.emugider
     scripts:
       - name: Paketler
         script: flutter pub get --enforce-lockfile

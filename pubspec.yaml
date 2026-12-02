@@ -3,7 +3,7 @@ description: "EmuGider — yazdığın harcamaları gün gün toplayan sade gide
 publish_to: 'none'
 
 # Android'de build-name versionName, build-number versionCode olur.
-version: 1.0.0+1
+version: 1.0.1+1
 
 environment:
   sdk: ^3.9.0
