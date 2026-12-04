@@ -9,6 +9,7 @@ import '../../app/app_scope.dart';
 import '../../app/app_state.dart';
 import '../../app/navigation/main_shell.dart';
 import '../../app/theme/app_palette.dart';
+import '../../app/theme/appearance.dart';
 import '../../app/theme/app_dimens.dart';
 import '../../app/theme/app_text.dart';
 import '../../core/models/expense.dart';
@@ -307,6 +308,40 @@ class SettingsScreen extends StatelessWidget {
     }
   }
 
+  Future<void> _chooseAppearance(BuildContext context) async {
+    final state = AppScope.read(context).state;
+    final picked = await showModalBottomSheet<Appearance>(
+      context: context,
+      useRootNavigator: true,
+      builder: (sheetContext) => SafeArea(
+        top: false,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: Text('Görünüm', style: sheetContext.text.heading),
+            ),
+            for (final a in Appearance.values)
+              ListTile(
+                minTileHeight: 56,
+                title: Text(a.label, style: sheetContext.text.subheading),
+                trailing: a == state.appearance
+                    ? Icon(
+                        Icons.check_rounded,
+                        color: sheetContext.palette.green,
+                      )
+                    : null,
+                onTap: () => Navigator.pop(sheetContext, a),
+              ),
+            const SizedBox(height: 8),
+          ],
+        ),
+      ),
+    );
+    if (picked != null) await state.setAppearance(picked);
+  }
+
   void _about(BuildContext context) {
     showAboutDialog(
       context: context,
@@ -362,6 +397,13 @@ class SettingsScreen extends StatelessWidget {
                   ),
                   Divider(height: 1, color: context.palette.divider),
                   const _ReminderTile(),
+                  Divider(height: 1, color: context.palette.divider),
+                  _SettingsTile(
+                    icon: Icons.contrast_rounded,
+                    title: 'Görünüm',
+                    subtitle: AppScope.of(context).state.appearance.label,
+                    onTap: () => _chooseAppearance(context),
+                  ),
                   Divider(height: 1, color: context.palette.divider),
                   _SettingsTile(
                     icon: Icons.privacy_tip_outlined,
@@ -489,10 +531,12 @@ class _SettingsTile extends StatelessWidget {
     required this.title,
     required this.onTap,
     this.destructive = false,
+    this.subtitle,
   });
 
   final IconData icon;
   final String title;
+  final String? subtitle;
   final VoidCallback onTap;
   final bool destructive;
 
@@ -506,6 +550,9 @@ class _SettingsTile extends StatelessWidget {
       contentPadding: const EdgeInsets.symmetric(horizontal: 16),
       leading: Icon(icon, color: color),
       title: Text(title, style: context.text.subheading.copyWith(color: color)),
+      subtitle: subtitle == null
+          ? null
+          : Text(subtitle!, style: context.text.small),
       trailing: destructive
           ? null
           : Icon(

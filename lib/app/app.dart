@@ -8,6 +8,7 @@ import 'app_scope.dart';
 import 'app_state.dart';
 import 'navigation/main_shell.dart';
 import 'theme/app_theme.dart';
+import 'theme/appearance.dart';
 
 class EmuGiderApp extends StatelessWidget {
   const EmuGiderApp({super.key, required this.state, this.showIntro = false});
@@ -21,32 +22,37 @@ class EmuGiderApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return AppScope(
       state: state,
-      child: MaterialApp(
-        title: 'EmuGider',
-        debugShowCheckedModeBanner: false,
-        theme: AppTheme.light(),
-        locale: const Locale('tr', 'TR'),
-        supportedLocales: const [Locale('tr', 'TR')],
-        localizationsDelegates: GlobalMaterialLocalizations.delegates,
-        builder: (context, child) {
-          // Çok büyük yazı ölçeği düzeni bozmasın; erişilebilirlik korunur.
-          final media = MediaQuery.of(context);
-          return AnnotatedRegion<SystemUiOverlayStyle>(
-            value: AppTheme.overlayStyleFor(Theme.of(context).brightness),
-            child: MediaQuery(
-              data: media.copyWith(
-                textScaler: media.textScaler.clamp(
-                  minScaleFactor: 0.9,
-                  maxScaleFactor: 1.3,
+      child: ListenableBuilder(
+        listenable: state,
+        builder: (context, _) => MaterialApp(
+          title: 'EmuGider',
+          debugShowCheckedModeBanner: false,
+          theme: AppTheme.light(),
+          darkTheme: AppTheme.dark(),
+          themeMode: themeModeOf(state.appearance),
+          locale: const Locale('tr', 'TR'),
+          supportedLocales: const [Locale('tr', 'TR')],
+          localizationsDelegates: GlobalMaterialLocalizations.delegates,
+          builder: (context, child) {
+            // Çok büyük yazı ölçeği düzeni bozmasın; erişilebilirlik korunur.
+            final media = MediaQuery.of(context);
+            return AnnotatedRegion<SystemUiOverlayStyle>(
+              value: AppTheme.overlayStyleFor(Theme.of(context).brightness),
+              child: MediaQuery(
+                data: media.copyWith(
+                  textScaler: media.textScaler.clamp(
+                    minScaleFactor: 0.9,
+                    maxScaleFactor: 1.3,
+                  ),
                 ),
+                child: child!,
               ),
-              child: child!,
-            ),
-          );
-        },
-        home: showIntro
-            ? const EmuGiderIntro(child: AppRoot())
-            : const AppRoot(),
+            );
+          },
+          home: showIntro
+              ? const EmuGiderIntro(child: AppRoot())
+              : const AppRoot(),
+        ),
       ),
     );
   }

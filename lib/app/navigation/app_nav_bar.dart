@@ -49,21 +49,28 @@ class AppNavBar extends StatelessWidget {
     0, 0, 0, 1, 0,
   ];
 
-  static const Color _foreground = Color(0xFF111312);
+  static Color _foreground(bool dark) =>
+      dark ? Colors.white : const Color(0xFF111312);
+
+  static bool _isDark(BuildContext context) =>
+      Theme.of(context).brightness == Brightness.dark;
 
   @override
   Widget build(BuildContext context) {
+    final dark = _isDark(context);
     final radius = BorderRadius.circular(_capsuleHeight / 2);
 
     final capsule = DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: radius,
         boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.08),
-            blurRadius: 18,
-            offset: const Offset(0, 4),
-          ),
+          // Koyu gölge koyu camı opak gösterir; yalnız açık temada.
+          if (!dark)
+            BoxShadow(
+              color: Colors.black.withValues(alpha: 0.08),
+              blurRadius: 18,
+              offset: const Offset(0, 4),
+            ),
         ],
       ),
       child: ClipRRect(
@@ -75,11 +82,13 @@ class AppNavBar extends StatelessWidget {
           ),
           child: DecoratedBox(
             decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.42),
+              color: dark
+                  ? const Color(0xFF2C2C30).withValues(alpha: 0.38)
+                  : Colors.white.withValues(alpha: 0.42),
               borderRadius: radius,
             ),
             child: CustomPaint(
-              foregroundPainter: const _GlassRimPainter(),
+              foregroundPainter: _GlassRimPainter(dark: dark),
               child: SizedBox(
                 height: _capsuleHeight,
                 child: Padding(
@@ -106,7 +115,9 @@ class AppNavBar extends StatelessWidget {
                             width: pillWidth,
                             child: DecoratedBox(
                               decoration: BoxDecoration(
-                                color: Colors.black.withValues(alpha: 0.06),
+                                color: dark
+                                    ? Colors.white.withValues(alpha: 0.13)
+                                    : Colors.black.withValues(alpha: 0.06),
                                 borderRadius: BorderRadius.circular(
                                   (_capsuleHeight - _inset * 2) / 2,
                                 ),
@@ -237,7 +248,7 @@ class _NavItemViewState extends State<_NavItemView>
                 selected ? widget.item.selectedIcon : widget.item.icon,
                 key: ValueKey(selected),
                 size: 25,
-                color: AppNavBar._foreground,
+                color: AppNavBar._foreground(AppNavBar._isDark(context)),
               ),
             ),
           ),
@@ -249,7 +260,9 @@ class _NavItemViewState extends State<_NavItemView>
 
 /// Camın kenarındaki ince parıltı: üstte beyaz, altta hafif gölge.
 class _GlassRimPainter extends CustomPainter {
-  const _GlassRimPainter();
+  const _GlassRimPainter({required this.dark});
+
+  final bool dark;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -264,16 +277,22 @@ class _GlassRimPainter extends CustomPainter {
       ..shader = LinearGradient(
         begin: Alignment.topCenter,
         end: Alignment.bottomCenter,
-        colors: [
-          Colors.white.withValues(alpha: 0.95),
-          Colors.black.withValues(alpha: 0.06),
-          Colors.black.withValues(alpha: 0.08),
-        ],
+        colors: dark
+            ? [
+                Colors.white.withValues(alpha: 0.30),
+                Colors.white.withValues(alpha: 0.10),
+                Colors.white.withValues(alpha: 0.16),
+              ]
+            : [
+                Colors.white.withValues(alpha: 0.95),
+                Colors.black.withValues(alpha: 0.06),
+                Colors.black.withValues(alpha: 0.08),
+              ],
         stops: const [0, 0.5, 1],
       ).createShader(rect);
     canvas.drawRRect(rrect, paint);
   }
 
   @override
-  bool shouldRepaint(_GlassRimPainter old) => false;
+  bool shouldRepaint(_GlassRimPainter old) => old.dark != dark;
 }

@@ -6,6 +6,7 @@ import '../core/services/expense_backup.dart';
 import '../core/services/reminder_scheduler.dart';
 import '../core/utils/day.dart';
 import '../core/utils/expense_parser.dart';
+import 'theme/appearance.dart';
 
 /// Uygulama genelindeki veri: bugünün harcamaları ve geçmiş sorguları.
 /// Tüm yazmalar önce yerel veritabanına yapılır, ardından dinleyiciler
@@ -24,6 +25,10 @@ class AppState extends ChangeNotifier {
   final ReminderScheduler _reminders;
 
   bool _reminderOn = false;
+  Appearance _appearance = Appearance.system;
+
+  /// Ayarlar > Görünüm (Sistem / Açık / Koyu).
+  Appearance get appearance => _appearance;
   int _reminderMinutes = defaultReminderMinutes;
 
   /// En son planlanan anlar; aynıysa bildirimler yeniden kurulmaz.
@@ -81,6 +86,7 @@ class AppState extends ChangeNotifier {
 
   Future<void> load() async {
     _reminderOn = await database.setting('reminder_on') == '1';
+    _appearance = Appearance.parse(await database.setting('appearance'));
     final minutes = int.tryParse(
       await database.setting('reminder_minutes') ?? '',
     );
@@ -285,6 +291,12 @@ class AppState extends ChangeNotifier {
     await _syncReminders();
     _changed();
     return true;
+  }
+
+  Future<void> setAppearance(Appearance appearance) async {
+    _appearance = appearance;
+    await database.setSetting('appearance', appearance.name);
+    _changed();
   }
 
   Future<void> setReminderMinutes(int minutes) async {
