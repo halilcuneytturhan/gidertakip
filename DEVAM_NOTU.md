@@ -37,6 +37,9 @@ Son güncelleme: 30 Kasım 2026. Yeni oturumda önce bunu okuyun.
 3. App Store Connect → Distribution → "+" ile **1.0.1** sürümü aç: yeni derlemeyi seç,
    "What's New" yaz (yeni alt menü, gizlilik metninde veri sorumlusu/iletişim),
    istenirse yeni görselleri `store_assets/appstore/` altından yükle → incelemeye gönder.
+4. **1.0.1 yayına çıkınca:** `v1.1` dalını main'e birleştir (kullanıcı onayladı, 04.12.2026).
+   1.1: koyu mod, simgeden "Harcama ekle", puanlama. Sonra Codemagic'te yeni derleme, telefonda
+   kısayol (uygulama kapalıyken) ve "Sistem" görünümü denenecek.
 
 ## Bilinmesi gerekenler
 - Paket kimliği `com.emugider.emugider` kalacak (derleme yüklendi, değişmez).
