@@ -41,6 +41,8 @@ class MainShellState extends State<MainShell> with WidgetsBindingObserver {
   };
   final Set<AppTab> _visited = {AppTab.today};
 
+  ValueNotifier<int>? _focusRequests;
+
   @override
   void initState() {
     super.initState();
@@ -48,9 +50,32 @@ class MainShellState extends State<MainShell> with WidgetsBindingObserver {
   }
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final requests = AppScope.read(context).state.focusEntryRequests;
+    if (!identical(requests, _focusRequests)) {
+      _focusRequests?.removeListener(_openEntry);
+      _focusRequests = requests..addListener(_openEntry);
+      if (AppScope.read(context).state.pendingEntryFocus) {
+        WidgetsBinding.instance.addPostFrameCallback((_) => _openEntry());
+      }
+    }
+  }
+
+  @override
   void dispose() {
+    _focusRequests?.removeListener(_openEntry);
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
+  }
+
+  /// Kısayol: Özet sekmesine, kök sayfaya dön.
+  void _openEntry() {
+    if (!mounted) return;
+    _navigators[AppTab.today]!.currentState?.popUntil((r) => r.isFirst);
+    if (_current != AppTab.today) {
+      setState(() => _current = AppTab.today);
+    }
   }
 
   @override

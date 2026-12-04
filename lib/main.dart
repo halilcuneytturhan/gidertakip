@@ -6,6 +6,7 @@ import 'app/app.dart';
 import 'app/app_state.dart';
 import 'core/services/app_database.dart';
 import 'core/services/reminder_scheduler.dart';
+import 'core/services/shortcuts.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -20,6 +21,10 @@ Future<void> main() async {
 
   runApp(EmuGiderApp(state: state, showIntro: true));
   await state.load();
+  // Simgeden "Harcama ekle": Özet açılır, klavye hazır gelir.
+  await PlatformShortcuts().init((type) {
+    if (type == PlatformShortcuts.addExpense) state.requestEntryFocus();
+  });
 }
 
 /// Paketlerin lisansları Flutter tarafından otomatik eklenir; uygulamaya

@@ -28,9 +28,33 @@ class _QuickEntryCardState extends State<QuickEntryCard> {
   final _focus = FocusNode();
   bool _error = false;
   bool _busy = false;
+  ValueNotifier<int>? _focusRequests;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Yalnız Özet'teki satır kısayola yanıt verir (geçmiş gün ekranı değil).
+    if (widget.day != null) return;
+    final requests = AppScope.read(context).state.focusEntryRequests;
+    if (!identical(requests, _focusRequests)) {
+      _focusRequests?.removeListener(_onFocusRequest);
+      _focusRequests = requests..addListener(_onFocusRequest);
+      if (AppScope.read(context).state.pendingEntryFocus) _onFocusRequest();
+    }
+  }
+
+  void _onFocusRequest() {
+    // Sekme geçişi çizildikten sonra klavyeyi aç.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      _focus.requestFocus();
+      AppScope.read(context).state.entryFocused();
+    });
+  }
 
   @override
   void dispose() {
+    _focusRequests?.removeListener(_onFocusRequest);
     _controller.dispose();
     _focus.dispose();
     super.dispose();

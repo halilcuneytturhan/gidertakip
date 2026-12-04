@@ -24,6 +24,29 @@ class AppState extends ChangeNotifier {
   final DateTime Function() _clock;
   final ReminderScheduler _reminders;
 
+  /// "Harcama ekle" kısayolu: her istekte artar; ana iskelet Özet'i açar,
+  /// Özet'teki giriş satırı klavyeyi açar.
+  final ValueNotifier<int> focusEntryRequests = ValueNotifier<int>(0);
+
+  /// Karşılanmamış kısayol isteği (uygulama kısayolla soğuk açılınca
+  /// ekranlar istekten sonra kurulur).
+  bool get pendingEntryFocus => _pendingEntryFocus;
+  bool _pendingEntryFocus = false;
+
+  void requestEntryFocus() {
+    _pendingEntryFocus = true;
+    focusEntryRequests.value++;
+  }
+
+  /// Giriş satırı klavyeyi açınca çağırır.
+  void entryFocused() => _pendingEntryFocus = false;
+
+  @override
+  void dispose() {
+    focusEntryRequests.dispose();
+    super.dispose();
+  }
+
   bool _reminderOn = false;
   Appearance _appearance = Appearance.system;
 
