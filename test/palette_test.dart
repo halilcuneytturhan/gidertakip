@@ -24,4 +24,16 @@ void main() {
     expect(AppTheme.dark().extension<AppPalette>(), AppPalette.dark);
     expect(AppTheme.dark().brightness, Brightness.dark);
   });
+
+  test('bildirim şeridi her iki temada okunur', () {
+    for (final theme in [AppTheme.light(), AppTheme.dark()]) {
+      final bar = theme.snackBarTheme;
+      final bg = bar.backgroundColor!.computeLuminance();
+      final fg = bar.contentTextStyle!.color!.computeLuminance();
+      final ratio = (bg > fg
+          ? (bg + 0.05) / (fg + 0.05)
+          : (fg + 0.05) / (bg + 0.05));
+      expect(ratio, greaterThan(4.5), reason: '${theme.brightness}');
+    }
+  });
 }

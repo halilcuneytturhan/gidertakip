@@ -125,7 +125,7 @@ abstract final class AppTheme {
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
         backgroundColor: p.textPrimary,
-        contentTextStyle: t.small.copyWith(color: Colors.white),
+        contentTextStyle: t.small.copyWith(color: p.background),
         actionTextColor: p.greenSoft,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
       ),
