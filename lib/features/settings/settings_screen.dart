@@ -8,7 +8,7 @@ import 'package:share_plus/share_plus.dart';
 import '../../app/app_scope.dart';
 import '../../app/app_state.dart';
 import '../../app/navigation/main_shell.dart';
-import '../../app/theme/app_colors.dart';
+import '../../app/theme/app_palette.dart';
 import '../../app/theme/app_dimens.dart';
 import '../../app/theme/app_text.dart';
 import '../../core/models/expense.dart';
@@ -35,18 +35,18 @@ class SettingsScreen extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Padding(
+            Padding(
               padding: EdgeInsets.only(bottom: 8),
-              child: Text('Hangi biçimde olsun?', style: AppText.heading),
+              child: Text('Hangi biçimde olsun?', style: context.text.heading),
             ),
             for (final format in ExportFormat.values)
               ListTile(
                 minTileHeight: 60,
-                title: Text(format.label, style: AppText.subheading),
-                subtitle: Text(format.description, style: AppText.small),
-                trailing: const Icon(
+                title: Text(format.label, style: context.text.subheading),
+                subtitle: Text(format.description, style: context.text.small),
+                trailing: Icon(
                   Icons.chevron_right_rounded,
-                  color: AppColors.textTertiary,
+                  color: context.palette.textTertiary,
                 ),
                 onTap: () => Navigator.pop(sheetContext, format),
               ),
@@ -85,9 +85,9 @@ class SettingsScreen extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Padding(
+            Padding(
               padding: EdgeInsets.only(bottom: 8),
-              child: Text('Hangi dönemin raporu?', style: AppText.heading),
+              child: Text('Hangi dönemin raporu?', style: context.text.heading),
             ),
             Flexible(
               child: ListView(
@@ -95,17 +95,11 @@ class SettingsScreen extends StatelessWidget {
                 children: [
                   ListTile(
                     minTileHeight: 56,
-                    title: const Text(
-                      'Bugüne kadar',
-                      style: AppText.subheading,
-                    ),
-                    subtitle: const Text(
-                      'Tüm harcamalar',
-                      style: AppText.small,
-                    ),
+                    title: Text('Bugüne kadar', style: context.text.subheading),
+                    subtitle: Text('Tüm harcamalar', style: context.text.small),
                     trailing: Text(
                       Money.format(grandTotal),
-                      style: AppText.bodyStrong,
+                      style: context.text.bodyStrong,
                     ),
                     onTap: () =>
                         Navigator.pop(sheetContext, const _ReportChoice()),
@@ -115,16 +109,16 @@ class SettingsScreen extends StatelessWidget {
                       minTileHeight: 56,
                       title: Text(
                         Day.monthYear(item.month),
-                        style: AppText.subheading,
+                        style: context.text.subheading,
                       ),
                       subtitle:
                           item.month.year == now.year &&
                               item.month.month == now.month
-                          ? const Text('Bu ay', style: AppText.small)
+                          ? Text('Bu ay', style: context.text.small)
                           : null,
                       trailing: Text(
                         Money.format(item.totalKurus),
-                        style: AppText.bodyStrong,
+                        style: context.text.bodyStrong,
                       ),
                       onTap: () => Navigator.pop(
                         sheetContext,
@@ -295,7 +289,9 @@ class SettingsScreen extends StatelessWidget {
             child: const Text('Vazgeç'),
           ),
           TextButton(
-            style: TextButton.styleFrom(foregroundColor: AppColors.danger),
+            style: TextButton.styleFrom(
+              foregroundColor: context.palette.danger,
+            ),
             onPressed: () => Navigator.pop(dialogContext, true),
             child: const Text('Sil'),
           ),
@@ -340,9 +336,11 @@ class SettingsScreen extends StatelessWidget {
             MainShell.bottomInset(context),
           ),
           children: [
-            const SizedBox(
+            SizedBox(
               height: 56,
-              child: Center(child: Text('Ayarlar', style: AppText.screenTitle)),
+              child: Center(
+                child: Text('Ayarlar', style: context.text.screenTitle),
+              ),
             ),
             const SizedBox(height: 8),
             AppCard(
@@ -356,35 +354,35 @@ class SettingsScreen extends StatelessWidget {
                       onTap: () => _chooseExport(tileContext),
                     ),
                   ),
-                  const Divider(height: 1, color: AppColors.divider),
+                  Divider(height: 1, color: context.palette.divider),
                   _SettingsTile(
                     icon: Icons.settings_backup_restore_rounded,
                     title: 'Yedekten geri yükle',
                     onTap: () => _restore(context),
                   ),
-                  const Divider(height: 1, color: AppColors.divider),
+                  Divider(height: 1, color: context.palette.divider),
                   const _ReminderTile(),
-                  const Divider(height: 1, color: AppColors.divider),
+                  Divider(height: 1, color: context.palette.divider),
                   _SettingsTile(
                     icon: Icons.privacy_tip_outlined,
                     title: LegalDocument.privacy.title,
                     onTap: () =>
                         openLegalDocument(context, LegalDocument.privacy),
                   ),
-                  const Divider(height: 1, color: AppColors.divider),
+                  Divider(height: 1, color: context.palette.divider),
                   _SettingsTile(
                     icon: Icons.description_outlined,
                     title: LegalDocument.terms.title,
                     onTap: () =>
                         openLegalDocument(context, LegalDocument.terms),
                   ),
-                  const Divider(height: 1, color: AppColors.divider),
+                  Divider(height: 1, color: context.palette.divider),
                   _SettingsTile(
                     icon: Icons.info_outline_rounded,
                     title: 'Hakkında',
                     onTap: () => _about(context),
                   ),
-                  const Divider(height: 1, color: AppColors.divider),
+                  Divider(height: 1, color: context.palette.divider),
                   _SettingsTile(
                     icon: Icons.delete_outline_rounded,
                     title: 'Tüm verileri sil',
@@ -401,7 +399,9 @@ class SettingsScreen extends StatelessWidget {
                 'Veriler yalnızca bu cihazda saklanır. Telefonunu '
                 'değiştirmeden önce CSV olarak dışa aktarmayı unutma.',
                 textAlign: TextAlign.center,
-                style: AppText.small.copyWith(color: AppColors.textTertiary),
+                style: context.text.small.copyWith(
+                  color: context.palette.textTertiary,
+                ),
               ),
             ),
           ],
@@ -455,16 +455,16 @@ class _ReminderTile extends StatelessWidget {
     return ListTile(
       minTileHeight: 56,
       contentPadding: const EdgeInsets.only(left: 16, right: 12),
-      leading: const Icon(
+      leading: Icon(
         Icons.notifications_none_rounded,
-        color: AppColors.textPrimary,
+        color: context.palette.textPrimary,
       ),
-      title: const Text('Akşam hatırlatıcısı', style: AppText.subheading),
+      title: Text('Akşam hatırlatıcısı', style: context.text.subheading),
       subtitle: Text(
         on
             ? 'Saat $hour:$minute, değiştirmek için dokun'
             : 'O gün harcama yazmadıysan hatırlatır',
-        style: AppText.small,
+        style: context.text.small,
       ),
       trailing: Switch(
         key: const Key('reminderSwitch'),
@@ -498,17 +498,19 @@ class _SettingsTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = destructive ? AppColors.danger : AppColors.textPrimary;
+    final color = destructive
+        ? context.palette.danger
+        : context.palette.textPrimary;
     return ListTile(
       minTileHeight: 56,
       contentPadding: const EdgeInsets.symmetric(horizontal: 16),
       leading: Icon(icon, color: color),
-      title: Text(title, style: AppText.subheading.copyWith(color: color)),
+      title: Text(title, style: context.text.subheading.copyWith(color: color)),
       trailing: destructive
           ? null
-          : const Icon(
+          : Icon(
               Icons.chevron_right_rounded,
-              color: AppColors.textTertiary,
+              color: context.palette.textTertiary,
             ),
       onTap: onTap,
     );

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../app/app_scope.dart';
-import '../../app/theme/app_colors.dart';
+import '../../app/theme/app_palette.dart';
 import '../../app/theme/app_text.dart';
 import '../../core/models/expense.dart';
 import '../../core/utils/expense_parser.dart';
@@ -83,7 +83,7 @@ class _ExpenseEditSheetState extends State<_ExpenseEditSheet> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const Text('Harcamayı düzenle', style: AppText.heading),
+            Text('Harcamayı düzenle', style: context.text.heading),
             const SizedBox(height: 16),
             TextField(
               controller: _name,
@@ -117,7 +117,9 @@ class _ExpenseEditSheetState extends State<_ExpenseEditSheet> {
             ),
             const SizedBox(height: 4),
             TextButton(
-              style: TextButton.styleFrom(foregroundColor: AppColors.danger),
+              style: TextButton.styleFrom(
+                foregroundColor: context.palette.danger,
+              ),
               onPressed: _busy ? null : _delete,
               child: const Text('Sil'),
             ),

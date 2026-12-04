@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../app/app_scope.dart';
-import '../../app/theme/app_colors.dart';
+import '../../app/theme/app_palette.dart';
 import '../../app/theme/app_text.dart';
 import '../../core/models/expense.dart';
 import '../../core/utils/money.dart';
@@ -50,7 +50,7 @@ class _ExpenseListState extends State<ExpenseList> {
     if (_items.isEmpty) {
       return AppCard(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
-        child: Text(widget.emptyText, style: AppText.body),
+        child: Text(widget.emptyText, style: context.text.body),
       );
     }
     return AppCard(
@@ -123,12 +123,12 @@ class _ExpenseRow extends StatelessWidget {
       key: ValueKey('dismiss-${expense.id}'),
       direction: DismissDirection.endToStart,
       background: Container(
-        color: AppColors.dangerSoft,
+        color: context.palette.dangerSoft,
         alignment: Alignment.centerRight,
         padding: const EdgeInsets.only(right: 20),
-        child: const Icon(
+        child: Icon(
           Icons.delete_outline_rounded,
-          color: AppColors.danger,
+          color: context.palette.danger,
           semanticLabel: 'Sil',
         ),
       ),
@@ -150,7 +150,7 @@ class _ExpenseRow extends StatelessWidget {
             ),
             decoration: BoxDecoration(
               border: showDivider
-                  ? const Border(bottom: BorderSide(color: AppColors.divider))
+                  ? Border(bottom: BorderSide(color: context.palette.divider))
                   : null,
             ),
             child: Row(
@@ -160,7 +160,7 @@ class _ExpenseRow extends StatelessWidget {
                     expense.name,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    style: AppText.subheading.copyWith(
+                    style: context.text.subheading.copyWith(
                       fontWeight: FontWeight.w600,
                     ),
                   ),
@@ -168,13 +168,13 @@ class _ExpenseRow extends StatelessWidget {
                 const SizedBox(width: 12),
                 Text(
                   Money.format(expense.amountKurus),
-                  style: AppText.bodyStrong,
+                  style: context.text.bodyStrong,
                 ),
                 if (showEditIcon)
                   IconButton(
                     tooltip: 'Düzenle',
                     onPressed: () => _edit(context),
-                    color: AppColors.green,
+                    color: context.palette.green,
                     icon: const Icon(Icons.edit_outlined, size: 20),
                   ),
               ],

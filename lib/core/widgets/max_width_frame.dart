@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../app/theme/app_colors.dart';
+import '../../app/theme/app_palette.dart';
 
 /// Geniş ekranlarda (iPad) arayüzü ortada, telefon genişliğine yakın bir
 /// sütunda tutar. Yazılar ve kartlar tüm genişliğe yayılıp küçük kalmaz.
@@ -21,13 +21,13 @@ class MaxWidthFrame extends StatelessWidget {
     if (media.size.width <= maxWidth) return child;
 
     return ColoredBox(
-      color: AppColors.background,
+      color: context.palette.background,
       child: Center(
         child: DecoratedBox(
           position: DecorationPosition.foreground,
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
             border: Border.symmetric(
-              vertical: BorderSide(color: AppColors.divider),
+              vertical: BorderSide(color: context.palette.divider),
             ),
           ),
           child: SizedBox(

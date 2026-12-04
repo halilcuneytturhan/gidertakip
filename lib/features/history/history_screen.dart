@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../app/app_scope.dart';
 import '../../app/app_state.dart';
 import '../../app/navigation/main_shell.dart';
-import '../../app/theme/app_colors.dart';
+import '../../app/theme/app_palette.dart';
 import '../../app/theme/app_dimens.dart';
 import '../../app/theme/app_text.dart';
 import '../../core/models/expense.dart';
@@ -113,7 +113,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
             SectionTitle(
               Day.long(_selected),
               trailing: dayTotal > 0
-                  ? Text(Money.format(dayTotal), style: AppText.heading)
+                  ? Text(Money.format(dayTotal), style: context.text.heading)
                   : null,
             ),
             ExpenseList(
@@ -132,8 +132,10 @@ class _HistoryScreenState extends State<HistoryScreen> {
                         constraints: const BoxConstraints(minHeight: 52),
                         decoration: BoxDecoration(
                           border: i < _top.length - 1
-                              ? const Border(
-                                  bottom: BorderSide(color: AppColors.divider),
+                              ? Border(
+                                  bottom: BorderSide(
+                                    color: context.palette.divider,
+                                  ),
                                 )
                               : null,
                         ),
@@ -144,17 +146,20 @@ class _HistoryScreenState extends State<HistoryScreen> {
                                 _top[i].name,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
-                                style: AppText.subheading.copyWith(
+                                style: context.text.subheading.copyWith(
                                   fontWeight: FontWeight.w600,
                                 ),
                               ),
                             ),
                             const SizedBox(width: 12),
-                            Text('${_top[i].count} kez', style: AppText.small),
+                            Text(
+                              '${_top[i].count} kez',
+                              style: context.text.small,
+                            ),
                             const SizedBox(width: 12),
                             Text(
                               Money.format(_top[i].totalKurus),
-                              style: AppText.bodyStrong,
+                              style: context.text.bodyStrong,
                             ),
                           ],
                         ),

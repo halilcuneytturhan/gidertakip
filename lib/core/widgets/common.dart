@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../app/theme/app_colors.dart';
+import '../../app/theme/app_palette.dart';
 import '../../app/theme/app_dimens.dart';
 import '../../app/theme/app_text.dart';
 
@@ -23,10 +23,10 @@ class AppCard extends StatelessWidget {
     return DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: radius,
-        boxShadow: AppDimens.softShadow,
+        boxShadow: AppDimens.softShadow(context.palette.shadow),
       ),
       child: Material(
-        color: AppColors.surface,
+        color: context.palette.surface,
         shape: RoundedRectangleBorder(borderRadius: radius),
         clipBehavior: Clip.antiAlias,
         child: Padding(padding: padding, child: child),
@@ -57,29 +57,31 @@ class TotalCard extends StatelessWidget {
       child: Container(
         width: double.infinity,
         padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
-        decoration: const BoxDecoration(
-          color: AppColors.green,
+        decoration: BoxDecoration(
+          color: context.palette.green,
           borderRadius: AppDimens.heroRadius,
-          boxShadow: AppDimens.softShadow,
+          boxShadow: AppDimens.softShadow(context.palette.shadow),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
               label,
-              style: AppText.small.copyWith(color: AppColors.greenSoft),
+              style: context.text.small.copyWith(
+                color: context.palette.greenSoft,
+              ),
             ),
             const SizedBox(height: 6),
             FittedBox(
               fit: BoxFit.scaleDown,
               alignment: Alignment.centerLeft,
-              child: Text(amount, style: AppText.amount),
+              child: Text(amount, style: context.text.amount),
             ),
             const SizedBox(height: 6),
             Text(
               caption,
-              style: AppText.body.copyWith(
-                color: AppColors.greenSoft,
+              style: context.text.body.copyWith(
+                color: context.palette.greenSoft,
                 fontWeight: FontWeight.w600,
               ),
             ),
@@ -112,7 +114,7 @@ class ScreenHeader extends StatelessWidget {
                       Icons.arrow_back_ios_new_rounded,
                       size: 22,
                     ),
-                    color: AppColors.textPrimary,
+                    color: context.palette.textPrimary,
                     onPressed: () => Navigator.of(context).maybePop(),
                   )
                 : null,
@@ -123,7 +125,7 @@ class ScreenHeader extends StatelessWidget {
               textAlign: TextAlign.center,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: AppText.screenTitle,
+              style: context.text.screenTitle,
             ),
           ),
           const SizedBox(width: 48),
@@ -145,7 +147,7 @@ class SectionTitle extends StatelessWidget {
       padding: const EdgeInsets.only(top: 22, bottom: 10, left: 4, right: 4),
       child: Row(
         children: [
-          Expanded(child: Text(text, style: AppText.heading)),
+          Expanded(child: Text(text, style: context.text.heading)),
           ?trailing,
         ],
       ),

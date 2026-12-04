@@ -32,7 +32,7 @@ class EmuGiderApp extends StatelessWidget {
           // Çok büyük yazı ölçeği düzeni bozmasın; erişilebilirlik korunur.
           final media = MediaQuery.of(context);
           return AnnotatedRegion<SystemUiOverlayStyle>(
-            value: AppTheme.overlayStyle,
+            value: AppTheme.overlayStyleFor(Theme.of(context).brightness),
             child: MediaQuery(
               data: media.copyWith(
                 textScaler: media.textScaler.clamp(

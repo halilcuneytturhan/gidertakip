@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../app/theme/app_colors.dart';
+import '../../app/theme/app_palette.dart';
 import '../../app/theme/app_dimens.dart';
 import '../../app/theme/app_text.dart';
 import '../../core/utils/day.dart';
@@ -70,7 +70,7 @@ class MonthCalendar extends StatelessWidget {
                   child: Text(
                     Day.monthYear(month),
                     textAlign: TextAlign.center,
-                    style: AppText.heading,
+                    style: context.text.heading,
                   ),
                 ),
                 _RoundButton(
@@ -89,7 +89,7 @@ class MonthCalendar extends StatelessWidget {
                   child: Text(
                     name,
                     textAlign: TextAlign.center,
-                    style: AppText.label,
+                    style: context.text.label,
                   ),
                 ),
             ],
@@ -101,7 +101,9 @@ class MonthCalendar extends StatelessWidget {
               child: Row(
                 children: [
                   for (var col = 0; col < 7; col++)
-                    Expanded(child: _cell(row * 7 + col - lead + 1, days)),
+                    Expanded(
+                      child: _cell(context, row * 7 + col - lead + 1, days),
+                    ),
                 ],
               ),
             ),
@@ -110,7 +112,7 @@ class MonthCalendar extends StatelessWidget {
     );
   }
 
-  Widget _cell(int day, int days) {
+  Widget _cell(BuildContext context, int day, int days) {
     if (day < 1 || day > days) return const SizedBox(height: 54);
     final date = DateTime(month.year, month.month, day);
     final total = totals[day] ?? 0;
@@ -118,13 +120,13 @@ class MonthCalendar extends StatelessWidget {
     final isToday = Day.same(date, today);
     final enabled = lastDay == null || !date.isAfter(lastDay!);
     final numberColor = selected
-        ? AppColors.onGreen
+        ? context.palette.onGreen
         : enabled
-        ? AppColors.textPrimary
-        : AppColors.border;
+        ? context.palette.textPrimary
+        : context.palette.border;
     final amountColor = selected
-        ? AppColors.greenSoft
-        : AppColors.textSecondary;
+        ? context.palette.greenSoft
+        : context.palette.textSecondary;
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 1),
@@ -137,11 +139,11 @@ class MonthCalendar extends StatelessWidget {
             '${total > 0 ? Money.format(total) : 'harcama yok'}',
         excludeSemantics: true,
         child: Material(
-          color: selected ? AppColors.green : Colors.transparent,
+          color: selected ? context.palette.green : Colors.transparent,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(AppDimens.radiusDay),
             side: isToday && !selected
-                ? const BorderSide(color: AppColors.green, width: 1.4)
+                ? BorderSide(color: context.palette.green, width: 1.4)
                 : BorderSide.none,
           ),
           clipBehavior: Clip.antiAlias,
@@ -154,7 +156,7 @@ class MonthCalendar extends StatelessWidget {
                 children: [
                   Text(
                     '$day',
-                    style: AppText.subheading.copyWith(
+                    style: context.text.subheading.copyWith(
                       color: numberColor,
                       fontWeight: FontWeight.w700,
                     ),
@@ -166,7 +168,7 @@ class MonthCalendar extends StatelessWidget {
                       fit: BoxFit.scaleDown,
                       child: Text(
                         total > 0 ? Money.compact(total) : '',
-                        style: AppText.label.copyWith(
+                        style: context.text.label.copyWith(
                           color: amountColor,
                           fontSize: 11,
                           fontWeight: FontWeight.w700,
@@ -201,10 +203,10 @@ class _RoundButton extends StatelessWidget {
       tooltip: tooltip,
       onPressed: onPressed,
       style: IconButton.styleFrom(
-        backgroundColor: AppColors.background,
-        foregroundColor: AppColors.textPrimary,
-        disabledBackgroundColor: AppColors.background,
-        disabledForegroundColor: AppColors.border,
+        backgroundColor: context.palette.background,
+        foregroundColor: context.palette.textPrimary,
+        disabledBackgroundColor: context.palette.background,
+        disabledForegroundColor: context.palette.border,
         minimumSize: const Size(44, 44),
       ),
       icon: Icon(icon, size: 24),
