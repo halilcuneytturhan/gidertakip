@@ -420,6 +420,13 @@ class SettingsScreen extends StatelessWidget {
                   ),
                   Divider(height: 1, color: context.palette.divider),
                   _SettingsTile(
+                    icon: Icons.star_outline_rounded,
+                    title: 'Uygulamayı değerlendir',
+                    onTap: () =>
+                        AppScope.read(context).state.reviews.openStoreListing(),
+                  ),
+                  Divider(height: 1, color: context.palette.divider),
+                  _SettingsTile(
                     icon: Icons.info_outline_rounded,
                     title: 'Hakkında',
                     onTap: () => _about(context),

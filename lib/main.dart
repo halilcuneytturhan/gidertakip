@@ -6,6 +6,7 @@ import 'app/app.dart';
 import 'app/app_state.dart';
 import 'core/services/app_database.dart';
 import 'core/services/reminder_scheduler.dart';
+import 'core/services/review_prompter.dart';
 import 'core/services/shortcuts.dart';
 
 Future<void> main() async {
@@ -17,7 +18,11 @@ Future<void> main() async {
   final database = await AppDatabase.open();
   final reminders = LocalReminderScheduler();
   await reminders.initialize();
-  final state = AppState(database: database, reminders: reminders);
+  final state = AppState(
+    database: database,
+    reminders: reminders,
+    reviews: PlatformReviews(),
+  );
 
   runApp(EmuGiderApp(state: state, showIntro: true));
   await state.load();
