@@ -70,3 +70,10 @@ Son güncelleme: 30 Kasım 2026. Yeni oturumda önce bunu okuyun.
 4. Google Play: yayın anahtarı (`android/key.properties`), `flutter build appbundle`,
    Play Console kaydı ve görseller (`store_assets/googleplay/`).
 5. Henüz yapılmayan özellik: ana ekran widget'ı.
+
+## Reklam planı (30 Kasım 2026 kararı)
+1.0 reklamsız gönderildi. Reklam 1.1'de gelecek (büyük ihtimalle AdMob). 1.1'de birlikte yapılacaklar:
+App Store Age Rating "Advertising: Yes", App Privacy beyanı (cihaz kimliği, kullanım, tanılama),
+ATT izni + Info.plist açıklaması, gizlilik/KVKK metninin yeniden yazılması (yurt dışı aktarım, açık rıza),
+Google onay penceresi (UMP), internet izni, Play Data safety + "Contains ads", mağaza açıklamasındaki
+"Reklam yoktur" ve 8. görseldeki "Hesap yok, veriler cihazında" ifadeleri.
