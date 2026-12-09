@@ -31,6 +31,14 @@ Son güncelleme: 30 Kasım 2026. Yeni oturumda önce bunu okuyun.
    oldu (`lib/app/navigation/app_nav_bar.dart`, Cupertino ikonlar). Mağaza görselleri yeni
    alt menüyle yeniden üretildi.
 
+9. **04.12.2026 — 1.1.0 (`v1.1` dalı, henüz main'e birleştirilmedi):** koyu mod (Ayarlar >
+   Görünüm), simgeden "Harcama ekle" kısayolu (`quick_actions`), 10. harcamadan sonra puanlama
+   isteği + "Uygulamayı değerlendir" (`in_app_review`, App Store ID 6839507831). Renkler
+   `AppPalette` tema eklentisinde; ekranlar `context.palette` / `context.text` kullanır.
+   Yol haritası: 1.2 Plus altyapısı (49,99 TL tek seferlik) + bütçe, grafik, ay karşılaştırması,
+   kategoriler; 1.3 tekrarlayan gider, kilit, arama, Excel; 1.4 fiş fotoğrafı, çoklu para birimi,
+   yıl özeti, otomatik yedek, akıllı tutar; 1.5 ana ekran widget'ı.
+
 ## >>> KALDIĞIMIZ YER (03.12.2026) <<<
 1. Codemagic: gidertakip → Start new build (main, iOS TestFlight) → 1.0.1 derlemesi.
 2. TestFlight'tan telefona kur, yeni alt menüyü dene.

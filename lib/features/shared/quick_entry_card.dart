@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../app/app_scope.dart';
-import '../../app/theme/app_colors.dart';
+import '../../app/theme/app_palette.dart';
 import '../../app/theme/app_dimens.dart';
 import '../../app/theme/app_text.dart';
 import '../../core/models/expense.dart';
@@ -28,9 +28,33 @@ class _QuickEntryCardState extends State<QuickEntryCard> {
   final _focus = FocusNode();
   bool _error = false;
   bool _busy = false;
+  ValueNotifier<int>? _focusRequests;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Yalnız Özet'teki satır kısayola yanıt verir (geçmiş gün ekranı değil).
+    if (widget.day != null) return;
+    final requests = AppScope.read(context).state.focusEntryRequests;
+    if (!identical(requests, _focusRequests)) {
+      _focusRequests?.removeListener(_onFocusRequest);
+      _focusRequests = requests..addListener(_onFocusRequest);
+      if (AppScope.read(context).state.pendingEntryFocus) _onFocusRequest();
+    }
+  }
+
+  void _onFocusRequest() {
+    // Sekme geçişi çizildikten sonra klavyeyi aç.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      _focus.requestFocus();
+      AppScope.read(context).state.entryFocused();
+    });
+  }
 
   @override
   void dispose() {
+    _focusRequests?.removeListener(_onFocusRequest);
     _controller.dispose();
     _focus.dispose();
     super.dispose();
@@ -132,7 +156,7 @@ class _QuickEntryCardState extends State<QuickEntryCard> {
                     if (_error) setState(() => _error = false);
                   },
                   onSubmitted: (_) => _submit(),
-                  style: AppText.subheading.copyWith(
+                  style: context.text.subheading.copyWith(
                     fontWeight: FontWeight.w600,
                     fontSize: 16,
                   ),
@@ -157,7 +181,9 @@ class _QuickEntryCardState extends State<QuickEntryCard> {
               padding: const EdgeInsets.fromLTRB(8, 8, 8, 0),
               child: Text(
                 'Tutarı da yaz, örneğin: kahve 85',
-                style: AppText.small.copyWith(color: AppColors.danger),
+                style: context.text.small.copyWith(
+                  color: context.palette.danger,
+                ),
               ),
             ),
           // "+" yalnızca ana sayfada; geçmiş güne eklemede başlık boşsa gizli.
@@ -170,8 +196,8 @@ class _QuickEntryCardState extends State<QuickEntryCard> {
               ),
               child: Row(
                 children: [
-                  const Expanded(
-                    child: Text('Sık kullanılanlar', style: AppText.label),
+                  Expanded(
+                    child: Text('Sık kullanılanlar', style: context.text.label),
                   ),
                   if (widget.day == null)
                     IconButton(
@@ -179,8 +205,8 @@ class _QuickEntryCardState extends State<QuickEntryCard> {
                       tooltip: 'Sık kullanılanlara ekle',
                       onPressed: _openFavoriteSheet,
                       style: IconButton.styleFrom(
-                        backgroundColor: AppColors.greenSoft,
-                        foregroundColor: AppColors.green,
+                        backgroundColor: context.palette.greenSoft,
+                        foregroundColor: context.palette.green,
                         minimumSize: const Size(40, 40),
                         maximumSize: const Size(40, 40),
                         padding: EdgeInsets.zero,
@@ -238,7 +264,7 @@ class _FrequentChip extends StatelessWidget {
           : 'Sık kullanılanlardan çıkar',
       excludeSemantics: true,
       child: Material(
-        color: AppColors.greenSoft,
+        color: context.palette.greenSoft,
         shape: const StadiumBorder(),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
@@ -251,10 +277,10 @@ class _FrequentChip extends StatelessWidget {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Icon(
+                  Icon(
                     Icons.add_rounded,
                     size: 18,
-                    color: AppColors.green,
+                    color: context.palette.green,
                   ),
                   const SizedBox(width: 4),
                   Flexible(
@@ -262,8 +288,8 @@ class _FrequentChip extends StatelessWidget {
                       '${item.name} · $amount',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: AppText.small.copyWith(
-                        color: AppColors.greenDeep,
+                      style: context.text.small.copyWith(
+                        color: context.palette.greenDeep,
                         fontWeight: FontWeight.w700,
                       ),
                     ),

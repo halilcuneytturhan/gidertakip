@@ -123,19 +123,22 @@ class _AddPastScreenState extends State<AddPastScreen> {
                           children: [
                             TextSpan(
                               text: Day.long(_selected),
-                              style: AppText.heading,
+                              style: context.text.heading,
                             ),
                             const TextSpan(text: ' gününe ekle'),
                           ],
                         ),
-                        style: AppText.body,
+                        style: context.text.body,
                       ),
                     ),
                     QuickEntryCard(day: _selected),
                     SectionTitle(
                       'Bu güne eklenenler',
                       trailing: dayTotal > 0
-                          ? Text(Money.format(dayTotal), style: AppText.heading)
+                          ? Text(
+                              Money.format(dayTotal),
+                              style: context.text.heading,
+                            )
                           : null,
                     ),
                     ExpenseList(

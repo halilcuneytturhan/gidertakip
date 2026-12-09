@@ -7,6 +7,7 @@ import 'dart:ui' as ui;
 
 import 'package:emugider/app/app.dart';
 import 'package:emugider/app/app_state.dart';
+import 'package:emugider/app/theme/appearance.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
@@ -157,5 +158,17 @@ void main() {
 
     await tester.tap(find.text('Gizlilik Politikası'));
     await _shot(tester, '06_gizlilik');
+
+    // Koyu görünüm.
+    await tester.pumpWidget(const SizedBox());
+    await tester.runAsync(() => state.setAppearance(Appearance.dark));
+    await tester.pumpWidget(RepaintBoundary(child: EmuGiderApp(state: state)));
+    await _shot(tester, 'dark_01_ozet');
+    await tester.tap(find.byKey(const ValueKey('nav:Geçmiş')));
+    await _shot(tester, 'dark_03_gecmis');
+    await tester.tap(find.byKey(const ValueKey('nav:Ayarlar')));
+    await _shot(tester, 'dark_05_ayarlar');
+    await tester.tap(find.text('Harcamaları dışa aktar'));
+    await _shot(tester, 'dark_05b_disa_aktar');
   });
 }

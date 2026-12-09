@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../app/app_scope.dart';
-import '../../app/theme/app_colors.dart';
+import '../../app/theme/app_palette.dart';
 import '../../app/theme/app_dimens.dart';
 import '../../app/theme/app_text.dart';
 import '../../core/utils/expense_parser.dart';
@@ -65,7 +65,7 @@ class _FavoriteSheetState extends State<_FavoriteSheet> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const Text('Sık kullanılanlara ekle', style: AppText.heading),
+            Text('Sık kullanılanlara ekle', style: context.text.heading),
             const SizedBox(height: 16),
             Row(
               children: [
@@ -81,7 +81,7 @@ class _FavoriteSheetState extends State<_FavoriteSheet> {
                       if (_error) setState(() => _error = false);
                     },
                     onSubmitted: (_) => _submit(),
-                    style: AppText.subheading.copyWith(
+                    style: context.text.subheading.copyWith(
                       fontWeight: FontWeight.w600,
                       fontSize: 16,
                     ),
@@ -106,7 +106,9 @@ class _FavoriteSheetState extends State<_FavoriteSheet> {
                 padding: const EdgeInsets.fromLTRB(8, 8, 8, 0),
                 child: Text(
                   'Tutarı da yaz, örneğin: Sigara 125',
-                  style: AppText.small.copyWith(color: AppColors.danger),
+                  style: context.text.small.copyWith(
+                    color: context.palette.danger,
+                  ),
                 ),
               ),
           ],

@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 
-import 'app_colors.dart';
+import 'app_palette.dart';
 
-/// Merkezi yazı stilleri (Nunito, uygulamaya gömülü).
+/// Merkezi yazı stilleri (Nunito, uygulamaya gömülü). Buradakiler renksiz
+/// temeldir; ekranlar renkli halini `context.text` ile okur.
 abstract final class AppText {
   static const String fontFamily = 'Nunito';
 
@@ -12,7 +13,6 @@ abstract final class AppText {
     fontSize: 40,
     height: 1.1,
     fontWeight: FontWeight.w800,
-    color: AppColors.onGreen,
     letterSpacing: -0.5,
     fontFeatures: [FontFeature.tabularFigures()],
   );
@@ -22,7 +22,6 @@ abstract final class AppText {
     fontSize: 19,
     height: 1.2,
     fontWeight: FontWeight.w800,
-    color: AppColors.textPrimary,
   );
 
   static const TextStyle heading = TextStyle(
@@ -30,7 +29,6 @@ abstract final class AppText {
     fontSize: 16,
     height: 1.25,
     fontWeight: FontWeight.w800,
-    color: AppColors.textPrimary,
   );
 
   static const TextStyle subheading = TextStyle(
@@ -38,7 +36,6 @@ abstract final class AppText {
     fontSize: 15,
     height: 1.3,
     fontWeight: FontWeight.w700,
-    color: AppColors.textPrimary,
   );
 
   static const TextStyle body = TextStyle(
@@ -46,7 +43,6 @@ abstract final class AppText {
     fontSize: 15,
     height: 1.4,
     fontWeight: FontWeight.w500,
-    color: AppColors.textSecondary,
   );
 
   static const TextStyle bodyStrong = TextStyle(
@@ -54,7 +50,6 @@ abstract final class AppText {
     fontSize: 15,
     height: 1.3,
     fontWeight: FontWeight.w700,
-    color: AppColors.textPrimary,
     fontFeatures: [FontFeature.tabularFigures()],
   );
 
@@ -63,7 +58,6 @@ abstract final class AppText {
     fontSize: 13,
     height: 1.4,
     fontWeight: FontWeight.w600,
-    color: AppColors.textSecondary,
   );
 
   static const TextStyle label = TextStyle(
@@ -71,7 +65,6 @@ abstract final class AppText {
     fontSize: 12,
     height: 1.2,
     fontWeight: FontWeight.w700,
-    color: AppColors.textSecondary,
   );
 
   static const TextStyle button = TextStyle(
@@ -79,6 +72,27 @@ abstract final class AppText {
     fontSize: 15,
     height: 1.2,
     fontWeight: FontWeight.w800,
-    color: AppColors.onGreen,
   );
+}
+
+/// Etkin paletin renkleriyle yazı stilleri.
+class AppTextStyles {
+  const AppTextStyles(this.p);
+
+  final AppPalette p;
+
+  TextStyle get amount => AppText.amount.copyWith(color: p.onGreen);
+  TextStyle get screenTitle =>
+      AppText.screenTitle.copyWith(color: p.textPrimary);
+  TextStyle get heading => AppText.heading.copyWith(color: p.textPrimary);
+  TextStyle get subheading => AppText.subheading.copyWith(color: p.textPrimary);
+  TextStyle get body => AppText.body.copyWith(color: p.textSecondary);
+  TextStyle get bodyStrong => AppText.bodyStrong.copyWith(color: p.textPrimary);
+  TextStyle get small => AppText.small.copyWith(color: p.textSecondary);
+  TextStyle get label => AppText.label.copyWith(color: p.textSecondary);
+  TextStyle get button => AppText.button.copyWith(color: p.onGreen);
+}
+
+extension TextX on BuildContext {
+  AppTextStyles get text => AppTextStyles(palette);
 }

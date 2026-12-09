@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../app/app_scope.dart';
 import '../../app/navigation/main_shell.dart';
-import '../../app/theme/app_colors.dart';
+import '../../app/theme/app_palette.dart';
 import '../../app/theme/app_dimens.dart';
 import '../../app/theme/app_text.dart';
 import '../../core/utils/money.dart';
@@ -48,15 +48,15 @@ class _TodayScreenState extends State<TodayScreen> {
                   children: [
                     Semantics(
                       header: true,
-                      child: const Text(
+                      child: Text(
                         'Harcamalarını takip et',
-                        style: AppText.screenTitle,
+                        style: context.text.screenTitle,
                       ),
                     ),
                     const SizedBox(height: 2),
-                    const Text(
+                    Text(
                       'Yazdıkların gün gün listelenir ve toplanır.',
-                      style: AppText.small,
+                      style: context.text.small,
                     ),
                   ],
                 ),
@@ -82,7 +82,7 @@ class _TodayScreenState extends State<TodayScreen> {
                   key: const Key('toggleAdded'),
                   tooltip: _listOpen ? 'Eklenenleri kapat' : 'Eklenenleri aç',
                   onPressed: () => setState(() => _listOpen = !_listOpen),
-                  color: AppColors.green,
+                  color: context.palette.green,
                   visualDensity: VisualDensity.compact,
                   icon: Icon(
                     _listOpen
@@ -115,7 +115,7 @@ class _PastDayButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: AppColors.surface,
+      color: context.palette.surface,
       borderRadius: AppDimens.cardRadius,
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -127,23 +127,23 @@ class _PastDayButton extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
             child: Row(
               children: [
-                const Icon(
+                Icon(
                   Icons.edit_calendar_rounded,
-                  color: AppColors.green,
+                  color: context.palette.green,
                   size: 22,
                 ),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Text(
                     'Geçmiş günlere harcama ekle',
-                    style: AppText.subheading.copyWith(
-                      color: AppColors.greenDeep,
+                    style: context.text.subheading.copyWith(
+                      color: context.palette.greenDeep,
                     ),
                   ),
                 ),
-                const Icon(
+                Icon(
                   Icons.chevron_right_rounded,
-                  color: AppColors.textTertiary,
+                  color: context.palette.textTertiary,
                 ),
               ],
             ),

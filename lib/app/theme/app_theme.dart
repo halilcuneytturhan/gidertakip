@@ -1,101 +1,115 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import 'app_colors.dart';
+import 'app_palette.dart';
 import 'app_dimens.dart';
 import 'app_text.dart';
 
 abstract final class AppTheme {
-  static const SystemUiOverlayStyle overlayStyle = SystemUiOverlayStyle(
-    statusBarColor: Colors.transparent,
-    statusBarIconBrightness: Brightness.dark,
-    statusBarBrightness: Brightness.light,
-    systemNavigationBarColor: Colors.transparent,
-    systemNavigationBarIconBrightness: Brightness.dark,
-    systemNavigationBarContrastEnforced: false,
-  );
+  /// Durum ve gezinme çubuğu: koyu temada açık ikonlar.
+  static SystemUiOverlayStyle overlayStyleFor(Brightness brightness) {
+    final dark = brightness == Brightness.dark;
+    return SystemUiOverlayStyle(
+      statusBarColor: Colors.transparent,
+      statusBarIconBrightness: dark ? Brightness.light : Brightness.dark,
+      statusBarBrightness: dark ? Brightness.dark : Brightness.light,
+      systemNavigationBarColor: Colors.transparent,
+      systemNavigationBarIconBrightness: dark
+          ? Brightness.light
+          : Brightness.dark,
+      systemNavigationBarContrastEnforced: false,
+    );
+  }
 
-  static ThemeData light() {
+  static ThemeData light() => build(AppPalette.light, Brightness.light);
+
+  static ThemeData dark() => build(AppPalette.dark, Brightness.dark);
+
+  static ThemeData build(AppPalette p, Brightness brightness) {
+    final t = AppTextStyles(p);
     final scheme = ColorScheme.fromSeed(
-      seedColor: AppColors.green,
-      primary: AppColors.green,
-      onPrimary: AppColors.onGreen,
-      surface: AppColors.background,
-      onSurface: AppColors.textPrimary,
-      error: AppColors.danger,
+      brightness: brightness,
+      seedColor: p.green,
+      primary: p.green,
+      onPrimary: p.onGreen,
+      surface: p.background,
+      onSurface: p.textPrimary,
+      error: p.danger,
     );
 
-    const inputBorder = OutlineInputBorder(
+    final inputBorder = OutlineInputBorder(
       borderRadius: AppDimens.pillRadius,
-      borderSide: BorderSide(color: AppColors.border),
+      borderSide: BorderSide(color: p.border),
     );
 
     return ThemeData(
       useMaterial3: true,
+      brightness: brightness,
+      extensions: [p],
       colorScheme: scheme,
       fontFamily: AppText.fontFamily,
-      scaffoldBackgroundColor: AppColors.background,
-      appBarTheme: const AppBarTheme(
+      scaffoldBackgroundColor: p.background,
+      appBarTheme: AppBarTheme(
         backgroundColor: Colors.transparent,
         elevation: 0,
         scrolledUnderElevation: 0,
-        systemOverlayStyle: overlayStyle,
-        foregroundColor: AppColors.textPrimary,
+        systemOverlayStyle: overlayStyleFor(brightness),
+        foregroundColor: p.textPrimary,
       ),
-      textTheme: const TextTheme(
-        titleLarge: AppText.screenTitle,
-        titleMedium: AppText.heading,
-        bodyLarge: AppText.body,
-        bodyMedium: AppText.body,
-        bodySmall: AppText.small,
-        labelLarge: AppText.button,
+      textTheme: TextTheme(
+        titleLarge: t.screenTitle,
+        titleMedium: t.heading,
+        bodyLarge: t.body,
+        bodyMedium: t.body,
+        bodySmall: t.small,
+        labelLarge: t.button,
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: AppColors.fieldFill,
+        fillColor: p.fieldFill,
         contentPadding: const EdgeInsets.symmetric(
           horizontal: 18,
           vertical: 15,
         ),
-        hintStyle: AppText.body.copyWith(color: AppColors.textTertiary),
-        labelStyle: AppText.body,
-        floatingLabelStyle: AppText.label.copyWith(color: AppColors.green),
+        hintStyle: t.body.copyWith(color: p.textTertiary),
+        labelStyle: t.body,
+        floatingLabelStyle: t.label.copyWith(color: p.green),
         border: inputBorder,
         enabledBorder: inputBorder,
         focusedBorder: inputBorder.copyWith(
-          borderSide: const BorderSide(color: AppColors.green, width: 1.6),
+          borderSide: BorderSide(color: p.green, width: 1.6),
         ),
         errorBorder: inputBorder.copyWith(
-          borderSide: const BorderSide(color: AppColors.danger),
+          borderSide: BorderSide(color: p.danger),
         ),
         focusedErrorBorder: inputBorder.copyWith(
-          borderSide: const BorderSide(color: AppColors.danger, width: 1.6),
+          borderSide: BorderSide(color: p.danger, width: 1.6),
         ),
-        errorStyle: AppText.small.copyWith(color: AppColors.danger),
+        errorStyle: t.small.copyWith(color: p.danger),
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
-          backgroundColor: AppColors.green,
-          foregroundColor: AppColors.onGreen,
+          backgroundColor: p.green,
+          foregroundColor: p.onGreen,
           minimumSize: const Size(AppDimens.minTouch, AppDimens.fieldHeight),
           padding: const EdgeInsets.symmetric(horizontal: 22),
           shape: const RoundedRectangleBorder(
             borderRadius: AppDimens.pillRadius,
           ),
-          textStyle: AppText.button,
+          textStyle: t.button,
         ),
       ),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
-          foregroundColor: AppColors.green,
-          textStyle: AppText.subheading,
+          foregroundColor: p.green,
+          textStyle: t.subheading,
           minimumSize: const Size(AppDimens.minTouch, AppDimens.minTouch),
         ),
       ),
-      bottomSheetTheme: const BottomSheetThemeData(
-        backgroundColor: AppColors.background,
+      bottomSheetTheme: BottomSheetThemeData(
+        backgroundColor: p.background,
         showDragHandle: true,
-        dragHandleColor: AppColors.border,
+        dragHandleColor: p.border,
         // iPad'de alt sayfalar da ana sütunla aynı genişlikte kalsın.
         constraints: BoxConstraints(maxWidth: 600),
         shape: RoundedRectangleBorder(
@@ -103,16 +117,16 @@ abstract final class AppTheme {
         ),
       ),
       dialogTheme: DialogThemeData(
-        backgroundColor: AppColors.background,
+        backgroundColor: p.background,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
-        titleTextStyle: AppText.heading,
-        contentTextStyle: AppText.body,
+        titleTextStyle: t.heading,
+        contentTextStyle: t.body,
       ),
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
-        backgroundColor: AppColors.textPrimary,
-        contentTextStyle: AppText.small.copyWith(color: Colors.white),
-        actionTextColor: AppColors.greenSoft,
+        backgroundColor: p.textPrimary,
+        contentTextStyle: t.small.copyWith(color: p.background),
+        actionTextColor: p.greenSoft,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
       ),
     );

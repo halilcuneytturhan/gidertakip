@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import '../../app/theme/app_colors.dart';
+import '../../app/theme/app_palette.dart';
 import '../../app/theme/app_dimens.dart';
 import '../../app/theme/app_text.dart';
 import '../../core/widgets/common.dart';
@@ -38,7 +38,7 @@ class _LegalDocumentScreenState extends State<LegalDocumentScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: context.palette.background,
       body: SafeArea(
         bottom: false,
         child: Column(
@@ -49,10 +49,13 @@ class _LegalDocumentScreenState extends State<LegalDocumentScreen> {
                 future: _blocks,
                 builder: (context, snapshot) {
                   if (snapshot.hasError) {
-                    return const Center(
+                    return Center(
                       child: Padding(
                         padding: EdgeInsets.all(AppDimens.gutter),
-                        child: Text('Belge yüklenemedi.', style: AppText.body),
+                        child: Text(
+                          'Belge yüklenemedi.',
+                          style: context.text.body,
+                        ),
                       ),
                     );
                   }
@@ -103,9 +106,9 @@ class _BlockView extends StatelessWidget {
     final text = Text.rich(
       TextSpan(children: _inline(block.text)),
       style: switch (block.kind) {
-        LegalBlockKind.heading => AppText.subheading,
-        LegalBlockKind.subheading => AppText.bodyStrong,
-        _ => AppText.body,
+        LegalBlockKind.heading => context.text.subheading,
+        LegalBlockKind.subheading => context.text.bodyStrong,
+        _ => context.text.body,
       },
     );
     return switch (block.kind) {
@@ -122,9 +125,9 @@ class _BlockView extends StatelessWidget {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Padding(
+            Padding(
               padding: EdgeInsets.only(top: 8, right: 10),
-              child: Icon(Icons.circle, size: 6, color: AppColors.green),
+              child: Icon(Icons.circle, size: 6, color: context.palette.green),
             ),
             Expanded(child: text),
           ],

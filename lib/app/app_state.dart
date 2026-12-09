@@ -4,8 +4,10 @@ import '../core/models/expense.dart';
 import '../core/services/app_database.dart';
 import '../core/services/expense_backup.dart';
 import '../core/services/reminder_scheduler.dart';
+import '../core/services/review_prompter.dart';
 import '../core/utils/day.dart';
 import '../core/utils/expense_parser.dart';
+import 'theme/appearance.dart';
 
 /// Uygulama genelindeki veri: bugünün harcamaları ve geçmiş sorguları.
 /// Tüm yazmalar önce yerel veritabanına yapılır, ardından dinleyiciler
@@ -16,14 +18,48 @@ class AppState extends ChangeNotifier {
     required this.database,
     DateTime Function()? clock,
     ReminderScheduler reminders = const NoReminders(),
+    this.reviews = const NoReviews(),
   }) : _clock = clock ?? DateTime.now,
        _reminders = reminders;
+
+  /// Mağaza puanlaması (Ayarlar > Uygulamayı değerlendir de kullanır).
+  final ReviewPrompter reviews;
+
+  /// Bu kadar harcama eklendikten sonra puanlama bir kez istenir.
+  static const int reviewAfterAdds = 10;
 
   final AppDatabase database;
   final DateTime Function() _clock;
   final ReminderScheduler _reminders;
 
+  /// "Harcama ekle" kısayolu: her istekte artar; ana iskelet Özet'i açar,
+  /// Özet'teki giriş satırı klavyeyi açar.
+  final ValueNotifier<int> focusEntryRequests = ValueNotifier<int>(0);
+
+  /// Karşılanmamış kısayol isteği (uygulama kısayolla soğuk açılınca
+  /// ekranlar istekten sonra kurulur).
+  bool get pendingEntryFocus => _pendingEntryFocus;
+  bool _pendingEntryFocus = false;
+
+  void requestEntryFocus() {
+    _pendingEntryFocus = true;
+    focusEntryRequests.value++;
+  }
+
+  /// Giriş satırı klavyeyi açınca çağırır.
+  void entryFocused() => _pendingEntryFocus = false;
+
+  @override
+  void dispose() {
+    focusEntryRequests.dispose();
+    super.dispose();
+  }
+
   bool _reminderOn = false;
+  Appearance _appearance = Appearance.system;
+
+  /// Ayarlar > Görünüm (Sistem / Açık / Koyu).
+  Appearance get appearance => _appearance;
   int _reminderMinutes = defaultReminderMinutes;
 
   /// En son planlanan anlar; aynıysa bildirimler yeniden kurulmaz.
@@ -81,6 +117,7 @@ class AppState extends ChangeNotifier {
 
   Future<void> load() async {
     _reminderOn = await database.setting('reminder_on') == '1';
+    _appearance = Appearance.parse(await database.setting('appearance'));
     final minutes = int.tryParse(
       await database.setting('reminder_minutes') ?? '',
     );
@@ -125,7 +162,21 @@ class AppState extends ChangeNotifier {
       Expense(name: name, amountKurus: amountKurus, spentAt: at ?? _clock()),
     );
     await _reloadToday();
+    await _countAddForReview();
     return saved;
+  }
+
+  /// Eklenen harcamaları sayar; [reviewAfterAdds]. eklemede bir kez puan
+  /// ister. Silmek sayacı düşürmez; geri alma (restore) sayılmaz.
+  Future<void> _countAddForReview() async {
+    final count =
+        (int.tryParse(await database.setting('added_count') ?? '') ?? 0) + 1;
+    await database.setSetting('added_count', '$count');
+    if (count >= reviewAfterAdds &&
+        await database.setting('review_asked') != '1') {
+      await database.setSetting('review_asked', '1');
+      await reviews.requestReview();
+    }
   }
 
   Future<void> update(Expense expense) async {
@@ -285,6 +336,12 @@ class AppState extends ChangeNotifier {
     await _syncReminders();
     _changed();
     return true;
+  }
+
+  Future<void> setAppearance(Appearance appearance) async {
+    _appearance = appearance;
+    await database.setSetting('appearance', appearance.name);
+    _changed();
   }
 
   Future<void> setReminderMinutes(int minutes) async {

@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
-import 'app_colors.dart';
-
 /// Ortak boşluk, köşe ve gölge değerleri.
 abstract final class AppDimens {
   static const double gutter = 16;
@@ -26,7 +24,8 @@ abstract final class AppDimens {
     Radius.circular(radiusPill),
   );
 
-  static const List<BoxShadow> softShadow = [
-    BoxShadow(color: AppColors.shadow, blurRadius: 18, offset: Offset(0, 6)),
+  /// Kartların yumuşak gölgesi (paletin gölge rengiyle).
+  static List<BoxShadow> softShadow(Color color) => [
+    BoxShadow(color: color, blurRadius: 18, offset: const Offset(0, 6)),
   ];
 }
