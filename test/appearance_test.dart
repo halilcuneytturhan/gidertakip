@@ -7,10 +7,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'helpers.dart';
 
 void main() {
-  test('varsayılan Sistem; seçim yeniden açılışta korunur', () async {
+  test('varsayılan Açık; seçim yeniden açılışta korunur', () async {
     final clock = FakeClock(DateTime(2026, 12, 4, 10));
     final state = await createTestState(clock);
-    expect(state.appearance, Appearance.system);
+    expect(state.appearance, Appearance.light);
 
     await state.setAppearance(Appearance.dark);
     final reopened = AppState(database: state.database, clock: clock.call);

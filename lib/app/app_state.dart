@@ -56,7 +56,7 @@ class AppState extends ChangeNotifier {
   }
 
   bool _reminderOn = false;
-  Appearance _appearance = Appearance.system;
+  Appearance _appearance = Appearance.light;
 
   /// Ayarlar > Görünüm (Sistem / Açık / Koyu).
   Appearance get appearance => _appearance;

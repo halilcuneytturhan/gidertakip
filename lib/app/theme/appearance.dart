@@ -12,7 +12,7 @@ enum Appearance {
 
   static Appearance parse(String? value) => Appearance.values.firstWhere(
     (a) => a.name == value,
-    orElse: () => Appearance.system,
+    orElse: () => Appearance.light,
   );
 }
 
