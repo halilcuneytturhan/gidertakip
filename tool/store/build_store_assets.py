@@ -32,7 +32,7 @@ ICON_1024 = os.path.join(
     "Icon-App-1024x1024@1x.png",
 )
 
-# Renkler: ikon/açılış zemini ve uygulama yeşilleri (lib/app/theme/app_colors.dart).
+# Renkler: ikon/açılış zemini ve uygulama yeşilleri (lib/app/theme/app_palette.dart).
 BG_TOP = (0x07, 0x2A, 0x24)      # ikon zemini
 BG_BOTTOM = (0x0B, 0x40, 0x36)
 GLOW = (0x14, 0x8C, 0x75)        # açılış yayının orta yeşili

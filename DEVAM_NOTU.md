@@ -39,15 +39,17 @@ Son güncelleme: 30 Kasım 2026. Yeni oturumda önce bunu okuyun.
    kategoriler; 1.3 tekrarlayan gider, kilit, arama, Excel; 1.4 fiş fotoğrafı, çoklu para birimi,
    yıl özeti, otomatik yedek, akıllı tutar; 1.5 ana ekran widget'ı.
 
-## >>> KALDIĞIMIZ YER (03.12.2026) <<<
-1. Codemagic: gidertakip → Start new build (main, iOS TestFlight) → 1.0.1 derlemesi.
-2. TestFlight'tan telefona kur, yeni alt menüyü dene.
-3. App Store Connect → Distribution → "+" ile **1.0.1** sürümü aç: yeni derlemeyi seç,
-   "What's New" yaz (yeni alt menü, gizlilik metninde veri sorumlusu/iletişim),
-   istenirse yeni görselleri `store_assets/appstore/` altından yükle → incelemeye gönder.
-4. **1.0.1 yayına çıkınca:** `v1.1` dalını main'e birleştir (kullanıcı onayladı, 04.12.2026).
-   1.1: koyu mod, simgeden "Harcama ekle", puanlama. Sonra Codemagic'te yeni derleme, telefonda
-   kısayol (uygulama kapalıyken) ve "Sistem" görünümü denenecek.
+## >>> KALDIĞIMIZ YER (09.12.2026) <<<
+- 1.0.1 App Store'da yayında (05.12.2026). Ekran görüntüleri için yeni "iPhone with Dynamic
+  Island (medium display)" bölümü 1206×2622 istiyor: `store_assets/appstore/iphone_6.3/`.
+- `v1.1` main'e birleştirildi (sürüm 1.1.0+1): koyu mod, simgeden "Harcama ekle", puanlama.
+1. Codemagic: main → iOS TestFlight derlemesi.
+2. Telefonda dene: kısayol (uygulama kapalıyken), "Sistem" görünümü, koyu mod ekranları.
+3. App Store Connect'te 1.1.0 sürümünü aç, derlemeyi seç, "What's New" yaz, incelemeye gönder.
+4. Sonra 1.2: Plus (tek seferlik 49.99 TL; Paid Apps sözleşmesi/banka/vergi ZATEN TAMAM),
+   bütçe, grafikler, ay karşılaştırma, kategoriler.
+- Ortak PDF dışa aktarma şablonu: `docs/EMU_PDF_SABLONU.md` (EmuAstro ve EmuMini'ye uygulandı).
+- Çin anakarası uyumluluk uyarıları: China mainland satıştan kaldırılabilir (son tarih 31.01.2027).
 
 ## Bilinmesi gerekenler
 - Paket kimliği `com.emugider.emugider` kalacak (derleme yüklendi, değişmez).
